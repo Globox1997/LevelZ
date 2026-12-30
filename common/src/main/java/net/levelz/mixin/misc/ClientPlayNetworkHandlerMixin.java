@@ -1,29 +1,24 @@
 package net.levelz.mixin.misc;
 
-import com.llamalad7.mixinextras.sugar.Local;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
-import net.levelz.access.ClientPlayerListAccess;
+import net.levelz.access.PlayerLevelsAccess;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(ClientPacketListener.class)
-public class ClientPlayNetworkHandlerMixin {
+public class ClientPlayNetworkHandlerMixin implements PlayerLevelsAccess {
 
-    @Inject(method = "handlePlayerInfoUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/PlayerSocialManager;addPlayer(Lnet/minecraft/client/multiplayer/PlayerInfo;)V"))
-    private void onPlayerListMixin(ClientboundPlayerInfoUpdatePacket packet, CallbackInfo info, @Local PlayerInfo playerListEntry) {
-        ((ClientPlayerListAccess) playerListEntry).setLevel(((ClientPlayerListAccess) packet).getLevelMap().getOrDefault(playerListEntry.getProfile().id(), 0));
-    }
+    // Keyed by uuid instead of stored on PlayerInfo, since levels can arrive before the player list entry
+    @Unique
+    private final Map<UUID, Integer> playerLevels = new HashMap<>();
 
-    @Inject(method = "handlePlayerInfoUpdate", at = @At(value = "INVOKE", target = "Ljava/util/EnumSet;iterator()Ljava/util/Iterator;"))
-    private void onPlayerListGameModeMixin(ClientboundPlayerInfoUpdatePacket packet, CallbackInfo info, @Local PlayerInfo playerListEntry) {
-        if (packet.actions().contains(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE)) {
-            ((ClientPlayerListAccess) playerListEntry).setLevel(((ClientPlayerListAccess) packet).getLevelMap().getOrDefault(playerListEntry.getProfile().id(), 0));
-        }
+    @Override
+    public Map<UUID, Integer> getPlayerLevels() {
+        return this.playerLevels;
     }
 
 }

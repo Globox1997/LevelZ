@@ -1,6 +1,7 @@
 package net.levelz.network;
 
 import net.levelz.access.LevelManagerAccess;
+import net.levelz.access.PlayerLevelsAccess;
 import net.levelz.editor.EditorClientData;
 import net.levelz.level.LevelManager;
 import net.levelz.level.PlayerSkill;
@@ -79,6 +80,10 @@ public class LevelClientPacket {
         levelManager.setSkillPoints(skillPoints);
         levelManager.setTotalLevelExperience(totalLevelExperience);
         levelManager.setLevelProgress(levelProgress);
+    }
+
+    public static void handlePlayerLevels(PlayerLevelsPacket payload) {
+        ((PlayerLevelsAccess) Minecraft.getInstance().getConnection()).getPlayerLevels().putAll(payload.levels());
     }
 
     public static void handleRestriction(RestrictionPacket payload) {

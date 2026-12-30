@@ -11,7 +11,6 @@ import net.levelz.util.PacketHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -33,6 +32,7 @@ public class EventInit {
         PacketHelper.updateSkills(player);
         PacketHelper.updatePlayerSkills(player, null);
         PacketHelper.updateRestrictions(player);
+        PacketHelper.syncPlayerLevels(player);
         DatapackErrors.notify(player);
     }
 
@@ -101,7 +101,7 @@ public class EventInit {
 
             newLevelManager.setOverallLevel(retainedLevel);
             PacketHelper.updateLevels(newPlayer);
-            newPlayer.level().getServer().getPlayerList().broadcastAll(new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE, newPlayer));
+            PacketHelper.broadcastPlayerLevel(newPlayer);
         } else {
             PacketHelper.updatePlayerSkills(newPlayer, oldPlayer);
 

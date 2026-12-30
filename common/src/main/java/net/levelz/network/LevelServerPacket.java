@@ -10,19 +10,12 @@ import net.levelz.network.packet.*;
 import net.levelz.platform.Services;
 import net.levelz.util.LevelHelper;
 import net.levelz.util.PacketHelper;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.network.protocol.PacketType;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.List;
 
 public class LevelServerPacket {
-
-    public static final PacketType<OrbPacket> ADD_LEVEL_EXPERIENCE_ORB = s2c("add_level_experience_orb");
 
     public static void handleStat(ServerPlayer player, StatPacket payload) {
         int id = payload.id();
@@ -65,9 +58,5 @@ public class LevelServerPacket {
 
     public static void handleAttributeSync(ServerPlayer player) {
         player.connection.send(new ClientboundUpdateAttributesPacket(player.getId(), List.of(player.getAttribute(Attributes.ATTACK_DAMAGE))));
-    }
-
-    private static <T extends Packet<ClientGamePacketListener>> PacketType<T> s2c(String id) {
-        return new PacketType<>(PacketFlow.CLIENTBOUND, Identifier.withDefaultNamespace(id));
     }
 }

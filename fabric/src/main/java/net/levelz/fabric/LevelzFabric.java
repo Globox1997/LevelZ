@@ -36,6 +36,7 @@ import net.levelz.network.packet.EditorResultPacket;
 import net.levelz.network.packet.EditorSavePacket;
 import net.levelz.network.packet.EnchantmentZPacket;
 import net.levelz.network.packet.LevelPacket;
+import net.levelz.network.packet.PlayerLevelsPacket;
 import net.levelz.network.packet.PlayerSkillSyncPacket;
 import net.levelz.network.packet.RestrictionPacket;
 import net.levelz.network.packet.SkillSyncPacket;
@@ -86,6 +87,7 @@ public class LevelzFabric implements ModInitializer {
         PayloadTypeRegistry.clientboundPlay().register(SkillSyncPacket.PACKET_ID, SkillSyncPacket.PACKET_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(PlayerSkillSyncPacket.PACKET_ID, PlayerSkillSyncPacket.PACKET_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(LevelPacket.PACKET_ID, LevelPacket.PACKET_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PlayerLevelsPacket.PACKET_ID, PlayerLevelsPacket.PACKET_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(RestrictionPacket.PACKET_ID, RestrictionPacket.PACKET_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(EnchantmentZPacket.PACKET_ID, EnchantmentZPacket.PACKET_CODEC);
 

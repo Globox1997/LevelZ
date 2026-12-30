@@ -21,6 +21,7 @@ import net.levelz.network.packet.EditorResultPacket;
 import net.levelz.network.packet.EditorSavePacket;
 import net.levelz.network.packet.EnchantmentZPacket;
 import net.levelz.network.packet.LevelPacket;
+import net.levelz.network.packet.PlayerLevelsPacket;
 import net.levelz.network.packet.PlayerSkillSyncPacket;
 import net.levelz.network.packet.RestrictionPacket;
 import net.levelz.network.packet.SkillSyncPacket;
@@ -146,6 +147,7 @@ public class LevelzNeoForge {
         registrar.playToClient(SkillSyncPacket.PACKET_ID, SkillSyncPacket.PACKET_CODEC);
         registrar.playToClient(PlayerSkillSyncPacket.PACKET_ID, PlayerSkillSyncPacket.PACKET_CODEC);
         registrar.playToClient(LevelPacket.PACKET_ID, LevelPacket.PACKET_CODEC);
+        registrar.playToClient(PlayerLevelsPacket.PACKET_ID, PlayerLevelsPacket.PACKET_CODEC);
         registrar.playToClient(RestrictionPacket.PACKET_ID, RestrictionPacket.PACKET_CODEC);
         registrar.playToClient(EnchantmentZPacket.PACKET_ID, EnchantmentZPacket.PACKET_CODEC);
 

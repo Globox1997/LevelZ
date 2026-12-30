@@ -3,9 +3,9 @@ package net.levelz.entity;
 import net.levelz.access.ServerPlayerSyncAccess;
 import net.levelz.init.ConfigInit;
 import net.levelz.init.EntityInit;
-import net.levelz.network.packet.OrbPacket;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
@@ -317,7 +317,13 @@ public class LevelExperienceOrbEntity extends Entity {
 
     @Override
     public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity entityTrackerEntry) {
-        return new OrbPacket(this, entityTrackerEntry);
+        return new ClientboundAddEntityPacket(this, entityTrackerEntry, this.amount);
+    }
+
+    @Override
+    public void recreateFromPacket(ClientboundAddEntityPacket packet) {
+        super.recreateFromPacket(packet);
+        this.amount = packet.getData();
     }
 
     @Override

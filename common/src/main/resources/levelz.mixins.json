@@ -44,9 +44,6 @@
     "misc.SmithingScreenHandlerMixin",
     "misc.SingleItemRecipeAccessor",
     "misc.VehicleInventoryMixin",
-    "network.ClientPlayPacketListenerMixin",
-    "network.PlayStateFactoriesMixin",
-    "player.ClientPlayerListS2CPacketMixin",
     "player.CraftingScreenHandlerMixin",
     "player.HungerManagerMixin",
     "player.PlayerEntityAccessor",
@@ -57,7 +54,6 @@
   "client": [
     "misc.ClientPlayNetworkHandlerMixin",
     "misc.CreativeInventoryScreenMixin",
-    "network.ClientPlayNetworkHandlerMixin",
     "player.AbstractClientPlayerEntityMixin",
     "player.ClientPlayerListEntryMixin",
     "player.InGameHudMixin",

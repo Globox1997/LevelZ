@@ -10,8 +10,10 @@ import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public class PacketHelper {
 
@@ -23,6 +25,24 @@ public class PacketHelper {
         float levelProgress = levelManager.getLevelProgress();
 
         Services.network().sendToPlayer(serverPlayerEntity, new LevelPacket(overallLevel, skillPoints, totalLevelExperience, levelProgress));
+    }
+
+    /** Sends every online player's level to the joining player and the joining player's level to everyone else. */
+    public static void syncPlayerLevels(ServerPlayer joiningPlayer) {
+        Map<UUID, Integer> levels = new HashMap<>();
+        for (ServerPlayer player : joiningPlayer.level().getServer().getPlayerList().getPlayers()) {
+            levels.put(player.getUUID(), ((LevelManagerAccess) player).getLevelManager().getOverallLevel());
+        }
+        levels.put(joiningPlayer.getUUID(), ((LevelManagerAccess) joiningPlayer).getLevelManager().getOverallLevel());
+        Services.network().sendToPlayer(joiningPlayer, new PlayerLevelsPacket(levels));
+        broadcastPlayerLevel(joiningPlayer);
+    }
+
+    public static void broadcastPlayerLevel(ServerPlayer changedPlayer) {
+        PlayerLevelsPacket packet = new PlayerLevelsPacket(Map.of(changedPlayer.getUUID(), ((LevelManagerAccess) changedPlayer).getLevelManager().getOverallLevel()));
+        for (ServerPlayer player : changedPlayer.level().getServer().getPlayerList().getPlayers()) {
+            Services.network().sendToPlayer(player, packet);
+        }
     }
 
     public static void updateSkills(ServerPlayer serverPlayerEntity) {
