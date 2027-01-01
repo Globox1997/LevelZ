@@ -19,11 +19,28 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.enchantment.Enchantment;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class LevelClientPacket {
+
+    public static void onClientJoin() {
+        if (Minecraft.getInstance().hasSingleplayerServer()) {
+            return;
+        }
+        LevelManager.SKILLS.clear();
+        LevelManager.BONUSES.clear();
+        LevelManager.BLOCK_RESTRICTIONS.clear();
+        LevelManager.CRAFTING_RESTRICTIONS.clear();
+        LevelManager.ENTITY_RESTRICTIONS.clear();
+        LevelManager.ITEM_RESTRICTIONS.clear();
+        LevelManager.MINING_RESTRICTIONS.clear();
+        LevelManager.ENCHANTMENT_RESTRICTIONS.clear();
+        LevelManager.COMPONENT_RESTRICTIONS.clear();
+        EnchantmentRegistry.clear();
+    }
 
     public static void handleSkillSync(SkillSyncPacket payload) {
         Minecraft client = Minecraft.getInstance();

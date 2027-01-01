@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -13,15 +14,7 @@ import net.levelz.init.EntityInit;
 import net.levelz.init.KeyInit;
 import net.levelz.init.RenderInit;
 import net.levelz.network.LevelClientPacket;
-import net.levelz.network.packet.EditorDataPacket;
-import net.levelz.network.packet.EditorResultPacket;
-import net.levelz.network.packet.EnchantmentZPacket;
-import net.levelz.network.packet.LevelPacket;
-import net.levelz.network.packet.PlayerLevelsPacket;
-import net.levelz.network.packet.PlayerSkillSyncPacket;
-import net.levelz.network.packet.RestrictionPacket;
-import net.levelz.network.packet.SkillSyncPacket;
-import net.levelz.network.packet.StatPacket;
+import net.levelz.network.packet.*;
 import net.minecraft.client.KeyMapping;
 
 public class LevelzClient implements ClientModInitializer {
@@ -31,6 +24,7 @@ public class LevelzClient implements ClientModInitializer {
         KeyMapping.Category.register(KeyInit.CATEGORY.id());
         KeyMappingHelper.registerKeyMapping(KeyInit.screenKey);
         ClientTickEvents.END_CLIENT_TICK.register(KeyInit::onClientTick);
+        ClientPlayConnectionEvents.JOIN.register((listener, sender, client) -> LevelClientPacket.onClientJoin());
 
         ClientPlayNetworking.registerGlobalReceiver(SkillSyncPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handleSkillSync(payload)));
         ClientPlayNetworking.registerGlobalReceiver(PlayerSkillSyncPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handlePlayerSkillSync(payload)));

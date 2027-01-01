@@ -11,7 +11,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Overall levels of other players, shown in the player list and on name tags. */
 public record PlayerLevelsPacket(Map<UUID, Integer> levels) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<PlayerLevelsPacket> PACKET_ID = new CustomPacketPayload.Type<>(LevelzMain.identifierOf("player_levels_packet"));

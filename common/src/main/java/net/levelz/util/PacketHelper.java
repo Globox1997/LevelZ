@@ -9,11 +9,7 @@ import net.levelz.registry.EnchantmentZ;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class PacketHelper {
 
@@ -27,7 +23,6 @@ public class PacketHelper {
         Services.network().sendToPlayer(serverPlayerEntity, new LevelPacket(overallLevel, skillPoints, totalLevelExperience, levelProgress));
     }
 
-    /** Sends every online player's level to the joining player and the joining player's level to everyone else. */
     public static void syncPlayerLevels(ServerPlayer joiningPlayer) {
         Map<UUID, Integer> levels = new HashMap<>();
         for (ServerPlayer player : joiningPlayer.level().getServer().getPlayerList().getPlayers()) {

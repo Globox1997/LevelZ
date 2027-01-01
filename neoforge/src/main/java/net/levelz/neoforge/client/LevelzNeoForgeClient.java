@@ -8,15 +8,7 @@ import net.levelz.init.EntityInit;
 import net.levelz.init.KeyInit;
 import net.levelz.init.RenderInit;
 import net.levelz.network.LevelClientPacket;
-import net.levelz.network.packet.EditorDataPacket;
-import net.levelz.network.packet.EditorResultPacket;
-import net.levelz.network.packet.EnchantmentZPacket;
-import net.levelz.network.packet.LevelPacket;
-import net.levelz.network.packet.PlayerLevelsPacket;
-import net.levelz.network.packet.PlayerSkillSyncPacket;
-import net.levelz.network.packet.RestrictionPacket;
-import net.levelz.network.packet.SkillSyncPacket;
-import net.levelz.network.packet.StatPacket;
+import net.levelz.network.packet.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.neoforged.api.distmarker.Dist;
@@ -24,11 +16,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -48,6 +36,7 @@ public class LevelzNeoForgeClient {
         modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(RenderInit::registerTabs));
 
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> KeyInit.onClientTick(Minecraft.getInstance()));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> LevelClientPacket.onClientJoin());
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, event -> RenderInit.appendItemTooltip(event.getItemStack(), event.getToolTip()));
         NeoForge.EVENT_BUS.addListener(ExtractBlockOutlineRenderStateEvent.class, event -> {
             BlockPos pos = event.getBlockPos();
