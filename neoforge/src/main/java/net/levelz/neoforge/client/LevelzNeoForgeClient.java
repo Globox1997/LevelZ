@@ -12,6 +12,7 @@ import net.levelz.network.packet.EditorDataPacket;
 import net.levelz.network.packet.EditorResultPacket;
 import net.levelz.network.packet.EnchantmentZPacket;
 import net.levelz.network.packet.LevelPacket;
+import net.levelz.network.packet.PlayerLevelsPacket;
 import net.levelz.network.packet.PlayerSkillSyncPacket;
 import net.levelz.network.packet.RestrictionPacket;
 import net.levelz.network.packet.SkillSyncPacket;
@@ -65,6 +66,7 @@ public class LevelzNeoForgeClient {
         event.register(SkillSyncPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handleSkillSync(payload));
         event.register(PlayerSkillSyncPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handlePlayerSkillSync(payload));
         event.register(LevelPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handleLevel(payload));
+        event.register(PlayerLevelsPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handlePlayerLevels(payload));
         event.register(RestrictionPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handleRestriction(payload));
         event.register(StatPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handleStat(payload));
         event.register(EditorDataPacket.PACKET_ID, (payload, context) -> LevelClientPacket.handleEditorData(payload));

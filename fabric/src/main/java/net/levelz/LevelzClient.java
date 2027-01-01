@@ -17,6 +17,7 @@ import net.levelz.network.packet.EditorDataPacket;
 import net.levelz.network.packet.EditorResultPacket;
 import net.levelz.network.packet.EnchantmentZPacket;
 import net.levelz.network.packet.LevelPacket;
+import net.levelz.network.packet.PlayerLevelsPacket;
 import net.levelz.network.packet.PlayerSkillSyncPacket;
 import net.levelz.network.packet.RestrictionPacket;
 import net.levelz.network.packet.SkillSyncPacket;
@@ -34,6 +35,7 @@ public class LevelzClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(SkillSyncPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handleSkillSync(payload)));
         ClientPlayNetworking.registerGlobalReceiver(PlayerSkillSyncPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handlePlayerSkillSync(payload)));
         ClientPlayNetworking.registerGlobalReceiver(LevelPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handleLevel(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(PlayerLevelsPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handlePlayerLevels(payload)));
         ClientPlayNetworking.registerGlobalReceiver(RestrictionPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handleRestriction(payload)));
         ClientPlayNetworking.registerGlobalReceiver(StatPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handleStat(payload)));
         ClientPlayNetworking.registerGlobalReceiver(EditorDataPacket.PACKET_ID, (payload, context) -> context.client().execute(() -> LevelClientPacket.handleEditorData(payload)));

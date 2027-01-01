@@ -18,7 +18,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.server.level.ServerPlayer;
 import org.apache.commons.lang3.StringUtils;
 
@@ -172,7 +171,7 @@ public class CommandInit {
                     levelManager.setOverallLevel(playerSkillLevel);
                     final int level = playerSkillLevel;
                     serverPlayerEntity.level().getScoreboard().forAllObjectives(CriteriaInit.LEVELZ, serverPlayerEntity, score -> score.set(level));
-                    serverPlayerEntity.level().getServer().getPlayerList().broadcastAll(new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE, serverPlayerEntity));
+                    PacketHelper.broadcastPlayerLevel(serverPlayerEntity);
                 } else {
                     levelManager.setSkillLevel(skill.getId(), playerSkillLevel);
                     if (!skill.getAttributes().isEmpty()) {
